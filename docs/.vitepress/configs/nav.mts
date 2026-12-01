@@ -8,7 +8,7 @@ export const nav: DefaultTheme.Config['nav'] = [
     items: [
       {
         text: 'MIMIBlender',
-        link: '/newbie/MIMIBlender/BaseInfo/BaseInfo'
+        link: '/newbie/MIMIBlender/texture-assignment/texture-assignment'
       },
       {
         text: '3Dmigoto',

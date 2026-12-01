@@ -6,13 +6,8 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
     {
       text: 'MIMIBlender',
       items: [
-        { text: '基础信息', link: '/newbie/MIMIBlender/BaseInfo/BaseInfo' },
         { text: '各游戏的 COLOR 类型记录', link: '/newbie/MIMIBlender/color-types/color-types' },
-        { text: '蓝图节点:快速跨IB渲染', link: '/newbie/MIMIBlender/FastCrossIBRender/FastCrossIBRender' },
         { text: '四种贴图指定：YYSLS 实例', link: '/newbie/MIMIBlender/texture-assignment/texture-assignment' },
-        { text: '投影TEXCOORD2.xy', link: '/newbie/MIMIBlender/ProjectTEXCOORD2/ProjectTEXCOORD2' },
-        { text: '平滑法线存TEXCOORD1.xy', link: '/newbie/MIMIBlender/SmoothNormalToTEXCOORD1/SmoothNormalToTEXCOORD1' },
-        { text: '模型细分后权重问题', link: '/newbie/MIMIBlender/SubdivisionWeightIssue/SubdivisionWeightIssue' },
         //SwitchAndToggle
         { text: '蓝图实现按键开关和按键切换', link: '/newbie/MIMIBlender/SwitchAndToggle/SwitchAndToggle' },
       ]
@@ -109,7 +104,6 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
       text: '3Dmigoto',
       items: [
         { text: '跨IB渲染后接缝对不上', link: '/migoto/CrossIBButWrongBody/CrossIBButWrongBody' },
-        { text: 'Dump导致游戏卡死', link: '/migoto/DumpUntilGameQuit/DumpUntilGameQuit' },
         { text: '通过贴图找IB Hash', link: '/migoto/FindIBHashByTexture/FindIBHashByTexture' },
         { text: '如何获取技能Hash', link: '/migoto/HowToGetHashForSkill/HowToGetHashForSkill' },
         { text: '如何合并多个Mod', link: '/migoto/HowToCombineMod/HowToCombineMod' },
