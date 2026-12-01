@@ -43,10 +43,7 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
     {
       text: '明日方舟:终末地',
       items: [
-        { text: 'd3dx.ini特殊变更', link: '/newbie/faq/efmi/D3dxIniChanges/D3dxIniChanges' },
         { text: '如何注入3Dmigoto', link: '/newbie/faq/efmi/HowToConfigAndInject/HowToConfigAndInject' },
-        { text: '头发生成Mod后炸裂', link: '/newbie/faq/efmi/HairModBroken/HairModBroken' },
-        { text: 'Hash风格贴图无法生效', link: '/newbie/faq/efmi/HashStyleTextureNotWork/HashStyleTextureNotWork' }
       ]
     },
     {
