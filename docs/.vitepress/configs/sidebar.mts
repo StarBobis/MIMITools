@@ -2,14 +2,6 @@ import type { DefaultTheme } from 'vitepress'
 
 export const sidebar: DefaultTheme.Config['sidebar'] = {
 
-  '/newbie/MMT/': [
-    {
-      text: 'MMT',
-      items: [
-        { text: '贴图标记用法', link: '/newbie/MMT/MarkTexture/MarkTexture' },
-      ]
-    }
-  ],
   '/newbie/MIMIBlender/': [
     {
       text: 'MIMIBlender',

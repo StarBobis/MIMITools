@@ -7,10 +7,6 @@ export const nav: DefaultTheme.Config['nav'] = [
     activeMatch: '/newbie/',
     items: [
       {
-        text: 'MMT',
-        link: '/newbie/MMT/MarkTexture/MarkTexture'
-      },
-      {
         text: 'MIMIBlender',
         link: '/newbie/MIMIBlender/BaseInfo/BaseInfo'
       },
