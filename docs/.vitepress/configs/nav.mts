@@ -8,7 +8,7 @@ export const nav: DefaultTheme.Config['nav'] = [
     items: [
       {
         text: 'MMT',
-        link: '/newbie/MMT/InjectionFAQ/InjectionFAQ'
+        link: '/newbie/MMT/MarkTexture/MarkTexture'
       },
       {
         text: 'MIMIBlender',
