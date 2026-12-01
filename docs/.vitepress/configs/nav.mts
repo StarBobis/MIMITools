@@ -12,7 +12,7 @@ export const nav: DefaultTheme.Config['nav'] = [
       },
       {
         text: '3Dmigoto',
-        link: '/migoto/Extra_VertexNumberRaise/Extra_VertexNumberRaise'
+        link: '/migoto/FindIBHashByTexture/FindIBHashByTexture'
       },
       {
         text: 'Blender',

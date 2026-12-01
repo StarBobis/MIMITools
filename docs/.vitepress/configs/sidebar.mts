@@ -109,33 +109,16 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
   ],
   '/migoto/':[
     {
-      text: '3Dmigoto基础',
-      items: [
-        { text: 'handling = skip 是什么', link: '/migoto/HandlingSkip/HandlingSkip' },
-        { text: '用 skip 隐藏东西（PS 篇）', link: '/migoto/HidePS/HidePS' },
-        { text: '按 IB 隐藏模型或部位', link: '/migoto/HideIB/HideIB' },
-        { text: 'skip 之后自己重画', link: '/migoto/SkipAndRedraw/SkipAndRedraw' },
-      ]
-    },
-    {
       text: '3Dmigoto',
       items: [
-        { text: '3Dmigoto简介', link: '/migoto/Introduction/Introduction' },
-        { text: '解压安装3Dmigoto', link: '/migoto/ManualModInstallation/ManualModInstallation' },
-        { text: '手游上使用3Dmigoto', link: '/migoto/MobileUsage/MobileUsage' },
-        { text: '默认顶点数量突破问题', link: '/migoto/Extra_VertexNumberRaise/Extra_VertexNumberRaise' },
-        { text: '跨IB渲染教程', link: '/migoto/CrossIBRendering/CrossIBRendering' },
         { text: '跨IB渲染后接缝对不上', link: '/migoto/CrossIBButWrongBody/CrossIBButWrongBody' },
-        { text: '新版NVIDIA驱动无法注入', link: '/migoto/DriverInjectionIssue/DriverInjectionIssue' },
         { text: 'Dump导致游戏卡死', link: '/migoto/DumpUntilGameQuit/DumpUntilGameQuit' },
         { text: '通过贴图找IB Hash', link: '/migoto/FindIBHashByTexture/FindIBHashByTexture' },
         { text: '如何获取技能Hash', link: '/migoto/HowToGetHashForSkill/HowToGetHashForSkill' },
         { text: '如何合并多个Mod', link: '/migoto/HowToCombineMod/HowToCombineMod' },
         { text: '模型单面贴图问题', link: '/migoto/ModelSingleTextureProblem/ModelSingleTextureProblem' },
         { text: '没有小键盘如何使用Hunting', link: '/migoto/NoNumpadHunting/NoNumpadHunting' },
-        { text: 'SmoothMotion不兼容问题', link: '/migoto/SmoothMotionIncompatibility/SmoothMotionIncompatibility' },
         { text: '贴图格式导致色差问题', link: '/migoto/TextureFormatProblem/TextureFormatProblem' },
-        { text: '3Dmigoto常用链接', link: '/migoto/UsefulLinks/UsefulLinks' },
       ]
     }
   ]
