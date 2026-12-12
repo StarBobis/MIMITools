@@ -1,7 +1,14 @@
 import type { DefaultTheme } from 'vitepress'
 
 export const sidebar: DefaultTheme.Config['sidebar'] = {
-
+  '/ai/': [
+    {
+      text: 'AI',
+      items: [
+        { text: '廉价或免费Token', link: '/ai/CheatOrFreeToken/CheatOrFreeToken' },
+      ]
+    }
+  ],
   '/newbie/MIMIBlender/': [
     {
       text: 'MIMIBlender',

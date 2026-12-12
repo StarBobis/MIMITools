@@ -2,6 +2,7 @@ import type { DefaultTheme } from 'vitepress'
 
 export const nav: DefaultTheme.Config['nav'] = [
   { text: 'Home', link: '/' },
+  { text: 'AI', link: '/ai/CheatOrFreeToken/CheatOrFreeToken', activeMatch: '^/ai/' },
   {
     text: '新手教程',
     activeMatch: '/newbie/',
