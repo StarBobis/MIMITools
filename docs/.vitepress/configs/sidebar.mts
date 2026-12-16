@@ -43,9 +43,10 @@ export const sidebar: DefaultTheme.Config['sidebar'] = {
       ]
     },
     {
-      text: '明日方舟:终末地',
+      text: '明日方舟：终末地',
       items: [
-        { text: '如何注入3Dmigoto', link: '/newbie/faq/efmi/HowToConfigAndInject/HowToConfigAndInject' },
+        { text: '如何直接注入 3Dmigoto', link: '/newbie/faq/efmi/DirectInjection/DirectInjection' },
+        { text: '旧版注入教程（MMT 1.0.94）', link: '/newbie/faq/efmi/HowToConfigAndInject/HowToConfigAndInject' },
       ]
     },
     {

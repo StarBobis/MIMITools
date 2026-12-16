@@ -1,6 +1,8 @@
-# 如何注入3Dmigoto到终末地
+# 明日方舟：终末地旧版注入教程（MMT 1.0.94）
 
-首先确保你使用的是最新版MMT，如图是1.0.94版本
+::: warning 旧版教程
+本文使用 MMT 1.0.94 演示。如果你的设置中有「直接注入」选项，请按[新版 3Dmigoto 注入教程](../DirectInjection/DirectInjection)操作，无需填写启动参数或添加额外 DLL。
+:::
 
 ![alt text](image-5.png)
 
