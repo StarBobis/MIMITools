@@ -7,12 +7,15 @@ hero:
   text: "你的专业Mod工具箱"
   tagline: 为热爱而生
   actions:
-    - theme: alt
-      text: QQ群 1108503219
-      link: https://qm.qq.com/q/pNj9PWHDC8
+    - theme: brand
+      text: QQ2群 1063900715（推荐）
+      link: https://qm.qq.com/q/le0rcs47Hq
     - theme: alt
       text: Discord
       link: https://discord.gg/h6GT8YDmUX
+    - theme: alt
+      text: QQ1群 1108503219（已满）
+      link: https://qm.qq.com/q/pNj9PWHDC8
 
 features:
   - title: 简洁

@@ -33,6 +33,13 @@
     --vp-c-brand-2: var(--MMT-china-red);
     --vp-c-brand-3: var(--MMT-schonbrunn);
     --vp-c-brand-soft: rgba(235, 92, 32, 0.14);
+
+    --vp-button-brand-bg: var(--MMT-hermes);
+    --vp-button-brand-hover-bg: var(--MMT-china-red);
+    --vp-button-brand-active-bg: var(--MMT-titian);
+    --vp-button-brand-text: #ffffff;
+    --vp-button-brand-hover-text: #ffffff;
+    --vp-button-brand-active-text: #ffffff;
 }
 
 .dark {
@@ -52,6 +59,13 @@
     --vp-c-brand-2: var(--MMT-hermes);
     --vp-c-brand-3: var(--MMT-titian);
     --vp-c-brand-soft: rgba(249, 212, 108, 0.16);
+
+    --vp-button-brand-bg: var(--MMT-schonbrunn);
+    --vp-button-brand-hover-bg: var(--MMT-hermes);
+    --vp-button-brand-active-bg: var(--MMT-titian);
+    --vp-button-brand-text: var(--MMT-van-dyke);
+    --vp-button-brand-hover-text: #ffffff;
+    --vp-button-brand-active-text: #ffffff;
 }
 
 /* ===== 导航栏下拉卡片美化 ===== */
@@ -388,4 +402,14 @@ pre,
         gap: 14px;
         margin: 40px auto 0;
     }
+}
+
+/* 已满旧QQ群按钮弱化显示，避免喧宾夺主 */
+.VPHero .VPButton[href*="pNj9PWHDC8"] {
+    opacity: 0.66;
+    font-weight: 500;
+}
+
+.VPHero .VPButton[href*="pNj9PWHDC8"]:hover {
+    opacity: 0.88;
 }

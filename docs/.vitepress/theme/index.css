@@ -119,6 +119,53 @@ body {
   animation: none;
 }
 
+/* 主推按钮（新QQ群）高亮 */
+.VPHero .VPButton.brand {
+  background: linear-gradient(135deg, rgba(255, 0, 128, 0.3), rgba(121, 40, 202, 0.34), rgba(0, 198, 255, 0.24)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 22px rgba(255, 0, 128, 0.34), 0 0 12px rgba(167, 85, 247, 0.26);
+}
+
+.VPHero .VPButton.brand::before {
+  background: linear-gradient(90deg, #ff0080, #a755f7, #00c6ff, #ff0080);
+  background-size: 200% 100%;
+  animation: borderFlow 3s linear infinite;
+}
+
+.VPHero .VPButton.brand:hover {
+  background: linear-gradient(135deg, rgba(255, 0, 128, 0.42), rgba(121, 40, 202, 0.44), rgba(0, 198, 255, 0.32)) !important;
+  box-shadow: 0 8px 30px rgba(255, 0, 128, 0.48), 0 0 18px rgba(0, 198, 255, 0.28);
+}
+
+:not(.dark) .VPHero .VPButton.brand {
+  background: linear-gradient(135deg, rgba(121, 40, 202, 0.9), rgba(235, 35, 118, 0.9)) !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 20px -4px rgba(121, 40, 202, 0.38);
+}
+
+:not(.dark) .VPHero .VPButton.brand:hover {
+  background: linear-gradient(135deg, rgba(121, 40, 202, 1), rgba(235, 35, 118, 1)) !important;
+  box-shadow: 0 10px 26px -4px rgba(235, 35, 118, 0.45);
+}
+
+/* 已满旧QQ群按钮弱化 */
+.VPHero .VPButton[href*="pNj9PWHDC8"] {
+  opacity: 0.62;
+  box-shadow: none !important;
+}
+
+.VPHero .VPButton[href*="pNj9PWHDC8"]:hover {
+  opacity: 0.86;
+  transform: none;
+  letter-spacing: normal;
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+:not(.dark) .VPHero .VPButton[href*="pNj9PWHDC8"]:hover {
+  background-color: rgba(0, 0, 0, 0.08) !important;
+}
+
 .VPHero .VPButton[href*="MMT3"]:hover {
   box-shadow: 0 0 20px rgba(0, 198, 255, 0.4), inset 0 0 10px rgba(0, 198, 255, 0.1);
 }
