@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&family=Outfit:wght@100..900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
-
 :root {
   --vp-font-family-base:
     -apple-system, BlinkMacSystemFont,
@@ -37,12 +35,28 @@ body {
 
 .dark body {
   background-color: #0b0c15;
-  animation: darkPulse 8s ease-in-out infinite;
 }
 
-@keyframes darkPulse {
-  0%, 100% { background-color: #0b0c15; }
-  50% { background-color: #110f1a; }
+.mmt-dark-pulse {
+  display: none;
+}
+
+.dark .mmt-dark-pulse {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: -4;
+  pointer-events: none;
+  background-color: #110f1a;
+  opacity: 0;
+  will-change: opacity;
+  contain: strict;
+  animation: darkPulseOpacity 8s ease-in-out infinite;
+}
+
+@keyframes darkPulseOpacity {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
 }
 
 .VPHero .name {
@@ -70,7 +84,11 @@ body {
   backdrop-filter: blur(10px);
   border: 1px solid transparent !important;
   border-radius: 24px !important;
-  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              letter-spacing 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 1;
   box-shadow: 0 0 15px rgba(167, 85, 247, 0.2);
   animation: buttonPulse 3s ease-in-out infinite;
@@ -106,7 +124,7 @@ body {
      linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, opacity 0.3s ease;
 }
 
 :not(.dark) .VPHero .VPButton::before {
@@ -199,6 +217,7 @@ body {
   position: relative;
   overflow: hidden;
   z-index: 1;
+  contain: layout style;
 }
 
 .dark .VPFeature {
@@ -262,7 +281,7 @@ body {
     rgba(255, 255, 255, 0.4),
     transparent
   );
-  transform: skewX(-25deg);
+  transform: translate3d(0, 0, 0) skewX(-25deg);
   pointer-events: none;
 }
 
@@ -280,8 +299,8 @@ body {
 }
 
 @keyframes shinePass {
-  0% { left: -100%; }
-  100% { left: 200%; }
+  0% { transform: translate3d(0, 0, 0) skewX(-25deg); }
+  100% { transform: translate3d(600%, 0, 0) skewX(-25deg); }
 }
 
 .VPFeature .title {
@@ -311,6 +330,7 @@ body {
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(0, 0, 0, 0.1) !important;
   border-radius: 12px;
+  contain: layout style;
 }
 
 .dark .mmt-oss-note {
@@ -465,24 +485,6 @@ body {
   50% { opacity: 1; }
 }
 
-@keyframes liquidMove {
-  0% { background-position: 0% 0%, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 50% 0%; }
-  25% { background-position: 25% 25%, 10% 10%, 90% 10%, 90% 90%, 10% 90%, 50% 20%; }
-  50% { background-position: 50% 50%, 20% 0%, 80% 20%, 80% 80%, 20% 100%, 50% 50%; }
-  75% { background-position: 75% 75%, 10% 90%, 90% 90%, 90% 10%, 10% 10%, 50% 80%; }
-  100% { background-position: 100% 100%, 0% 100%, 100% 100%, 0% 0%, 100% 0%, 50% 100%; }
-}
-
-@keyframes liquidPulse {
-  0% { background-size: 150% 150%; }
-  100% { background-size: 250% 250%; }
-}
-
-@keyframes chromaShift {
-  0% { filter: hue-rotate(0deg); }
-  100% { filter: hue-rotate(360deg); }
-}
-
 @keyframes holographicShine {
   to { background-position: 200% center; }
 }
@@ -561,7 +563,7 @@ body {
   text-decoration: none !important;
   font-weight: 700;
   position: relative;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
   
   color: var(--vp-c-text-1) !important;
   background: none;
@@ -694,7 +696,7 @@ html {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
   width: 100% !important;
 }
 
@@ -741,7 +743,7 @@ html {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent !important;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, opacity 0.3s ease;
 }
 
 .VPNavBar .title:hover {
@@ -772,7 +774,7 @@ html {
 /* --- 主导航链接 (Home 等) --- */
 .VPNavBarMenuLink {
   position: relative;
-  transition: all 0.3s ease !important;
+  transition: color 0.3s ease, text-shadow 0.3s ease !important;
 }
 
 .VPNavBarMenuLink::after {
@@ -780,17 +782,17 @@ html {
   position: absolute;
   bottom: -2px;
   left: 50%;
-  width: 0;
+  width: 70%;
   height: 2px;
   background: linear-gradient(90deg, #ff0080, #a755f7);
   border-radius: 2px;
-  transition: all 0.3s ease;
-  transform: translateX(-50%);
+  transition: transform 0.3s ease;
+  transform: translateX(-50%) scaleX(0);
 }
 
 .VPNavBarMenuLink:hover::after,
 .VPNavBarMenuLink.active::after {
-  width: 70%;
+  transform: translateX(-50%) scaleX(1);
 }
 
 .VPNavBarMenuLink:hover,
@@ -806,7 +808,7 @@ html {
 
 /* --- 下拉菜单触发按钮 (新手教程/游戏配置/开发者文档) --- */
 .VPFlyout .button .text {
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
   position: relative;
 }
 
@@ -821,7 +823,7 @@ html {
 
 /* 下拉箭头 */
 .VPFlyout .button .text-icon {
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .VPFlyout .button:hover .text-icon {
@@ -832,7 +834,7 @@ html {
 /* 下拉箭头图标 - 统一粉色主题 */
 .VPFlyout .button .vpi-chevron-down {
   color: var(--vp-c-text-3);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
   font-size: 14px;
 }
 
@@ -847,7 +849,7 @@ html {
 
 /* --- 导航栏 vp-menu 按钮 hover 增强 --- */
 .VPNavBarMenuGroup .button {
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
   border-radius: 6px;
   padding: 0 10px !important;
 }
@@ -867,7 +869,7 @@ html {
 
 /* --- 右侧小工具按钮 (✨特效开关, ⏳等) --- */
 .VPNavBar .content button:not(.VPNavBarSearchButton):not(.translate-btn):not(.music-toggle):not(.VPMenu *) {
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
   border-radius: 6px;
   padding: 4px 6px;
 }
@@ -959,6 +961,7 @@ html {
 
 .VPSidebar {
   border-right: 1px solid transparent !important;
+  contain: layout style;
 }
 
 /* 让侧边栏及其 curtain 背景从导航栏下方开始，避免透过顶部毛玻璃导航栏 */
@@ -1028,7 +1031,7 @@ html {
 }
 
 .vp-doc a {
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
   position: relative;
 }
 
@@ -1077,12 +1080,16 @@ html {
 
 
 
-.dark body {
-  background-color: #0b0c15;
+.dark body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
   background-image: 
     radial-gradient(circle at 15% 50%, rgba(76, 29, 149, 0.15), transparent 40%),
     radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.15), transparent 40%);
-  background-attachment: fixed;
+  pointer-events: none;
+  contain: strict;
 }
 
 .VPHero {
@@ -1104,6 +1111,8 @@ html {
     radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.1) 0%, transparent 20%),
     radial-gradient(circle at 50% 50%, rgba(148, 0, 211, 0.1) 0%, transparent 30%);
   filter: blur(30px);
+  will-change: transform, opacity;
+  contain: strict;
   animation: nebulaPulse 8s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -1186,6 +1195,8 @@ html {
     transparent 70%
   );
   z-index: -2;
+  will-change: transform, opacity;
+  contain: strict;
   animation: auroraWave 15s ease-in-out infinite alternate;
   pointer-events: none;
 }
@@ -1208,27 +1219,24 @@ html {
     linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 215, 0, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
   background-size: 150px 2px, 100px 2px;
   background-repeat: no-repeat;
-  background-position: -200px 20%, -200px 60%;
+  background-position: 0 20%, 0 60%;
   z-index: -1;
   opacity: 0;
+  will-change: transform, opacity;
   animation: shootingStar 8s linear infinite;
   pointer-events: none;
 }
 
 @keyframes shootingStar {
   0% {
-    background-position: -200px 20%, -200px 60%;
+    transform: translate3d(-200px, 0, 0);
     opacity: 0;
   }
   10% {
     opacity: 1;
   }
-  20% {
-    background-position: 120% 25%, 120% 65%;
-    opacity: 0;
-  }
-  100% {
-    background-position: 120% 25%, 120% 65%;
+  20%, 100% {
+    transform: translate3d(calc(120% - 150px), 5%, 0);
     opacity: 0;
   }
 }
@@ -1290,7 +1298,7 @@ html {
   font-style: italic;
   position: relative;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 .dark .vp-doc blockquote {
@@ -1335,10 +1343,11 @@ html {
   border: 1px solid rgba(0, 0, 0, 0.08);
   background: #f8f6fa !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
-  transition: all 0.35s ease;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
   margin: 28px 0;
   position: relative;
   overflow: hidden;
+  contain: layout style;
 }
 
 .dark .vp-doc div[class*='language-'] {
@@ -1406,7 +1415,7 @@ html {
 .vp-doc div[class*='language-'] .copy {
   border-radius: 6px;
   opacity: 0.4;
-  transition: all 0.25s ease;
+  transition: opacity 0.25s ease, background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
   z-index: 3;
 }
 
@@ -1465,7 +1474,7 @@ html {
   background: rgba(0, 0, 0, 0.2);
   padding: 12px 16px;
   margin: 16px 0;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .vp-doc details[open] {
@@ -1518,7 +1527,7 @@ html {
   border-radius: 5px;
   border: 1px solid rgba(192, 38, 211, 0.12);
   box-shadow: none;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .dark .vp-doc :not(pre) > code {
@@ -1548,6 +1557,7 @@ html {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
+  contain: layout style;
 }
 
 .dark .vp-doc table {
@@ -1631,11 +1641,22 @@ html {
 
 .dark .vp-doc img {
   filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.1));
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
 }
 
 .dark .vp-doc img:hover {
   filter: drop-shadow(0 0 8px rgba(0, 198, 255, 0.4));
+}
+
+/* 纯不透明截图用等效圆角 box-shadow 替代 filter: drop-shadow，消除 4K 图离屏滤镜开销（透明图仍保留 drop-shadow） */
+.dark .vp-doc img[data-opaque="1"] {
+  filter: none;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.1), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.dark .vp-doc img[data-opaque="1"]:hover {
+  filter: none;
+  box-shadow: 0 0 16px rgba(0, 198, 255, 0.4), 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .dark .VPNavBarMenuLink {
@@ -1654,6 +1675,7 @@ html {
   border: 1px solid transparent;
   backdrop-filter: blur(5px);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  contain: layout style;
 }
 
 .vp-doc .custom-block:hover {
@@ -1857,7 +1879,7 @@ html {
   font-size: 0.85em;
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
   color: #555;
-  transition: all 0.1s ease;
+  transition: transform 0.1s ease, border-bottom-width 0.1s ease, box-shadow 0.1s ease;
 }
 
 .vp-doc kbd:active {
@@ -1910,7 +1932,9 @@ html {
   background: linear-gradient(135deg, rgba(0, 0, 0, 0.03), transparent);
   backdrop-filter: blur(5px);
   border-radius: 12px;
-  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
   overflow: hidden;
 }
@@ -1934,7 +1958,7 @@ html {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  transition: all 0.5s ease;
+  transition: letter-spacing 0.5s ease, text-shadow 0.5s ease, color 0.5s ease;
 }
 
 .dark .vp-doc .VPDocFooter .pager-link .title {
@@ -1967,7 +1991,11 @@ html {
 
 
 .VPDocOutline .outline-link {
-  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              padding-left 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   border-left: 2px solid transparent;
   padding-left: 10px;
   opacity: 0.6;
@@ -2006,7 +2034,11 @@ html {
   border: 1px solid transparent !important;
   border-radius: 12px !important;
   padding: 16px 12px !important;
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.VPDocAsideOutline .content {
+  contain: layout style;
 }
 
 .VPDocAsideOutline .title {
@@ -2056,7 +2088,7 @@ html {
 }
 
 .VPLocalNav .open-sidebar-btn {
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
   border-radius: 6px;
 }
 
@@ -2099,7 +2131,7 @@ html {
 
 .DocSearch-Hit a {
   border-radius: 8px !important;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .DocSearch-Hit[aria-selected="true"] a {
@@ -2117,7 +2149,7 @@ html {
 }
 
 .DocSearch-Reset {
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .DocSearch-Reset:hover {
@@ -2217,7 +2249,10 @@ html {
   background-color: rgba(0, 0, 0, 0.05) !important;
   border: 1px solid rgba(0, 0, 0, 0.1) !important;
   border-radius: 8px !important;
-  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark .VPNavBarSearchButton {
@@ -2311,7 +2346,7 @@ html {
   text-transform: uppercase;
   padding: 14px 16px !important;
   border-radius: 10px;
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, padding-left 0.3s ease, background 0.3s ease;
   position: relative;
 }
 
@@ -2348,7 +2383,7 @@ html {
   background: none;
   border: none;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background 0.3s ease, color 0.3s ease;
   color: var(--vp-c-text-1);
 }
 
@@ -2397,7 +2432,7 @@ html {
   line-height: 1.5;
   color: var(--vp-c-text-2);
   border-radius: 8px;
-  transition: all 0.25s ease;
+  transition: color 0.25s ease, background 0.25s ease, padding-left 0.25s ease;
   position: relative;
 }
 
@@ -2420,7 +2455,7 @@ html {
   background: rgba(0, 0, 0, 0.03);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(0, 0, 0, 0.06);
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .dark .VPNavScreen .VPNavScreenAppearance {
@@ -2458,7 +2493,7 @@ html {
   height: 40px;
   border-radius: 50%;
   color: var(--vp-c-text-2);
-  transition: all 0.3s ease;
+  transition: color 0.3s ease, background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   background: rgba(0, 0, 0, 0.03);
 }
 
@@ -2549,7 +2584,7 @@ html {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   padding: 0 !important;
-  transition: all 0.5s ease;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease, background-color 0.5s ease;
 }
 
 .dark .VPSwitchAppearance {
@@ -2577,7 +2612,10 @@ html {
   height: 48px !important;
   bottom: 32px !important;
   right: 32px !important;
-  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1) !important;
   opacity: 0;
   transform: translateY(20px);
 }
@@ -2642,4 +2680,29 @@ html {
   content: none !important;
   background: none !important;
   opacity: 0 !important;
+}
+
+/* 离屏与隐藏标签页自动暂停循环动画：零视觉变化，彻底消除后台及屏外无效重绘 */
+.vp-doc h1.mmt-anim-paused,
+.vp-doc ul.mmt-anim-paused > li::before,
+.VPHero.mmt-anim-paused::before,
+.VPHero.mmt-anim-paused::after,
+.VPHero.mmt-anim-paused .name,
+.VPHero.mmt-anim-paused .name span,
+.VPHero.mmt-anim-paused .text,
+.VPHero.mmt-anim-paused .tagline,
+.VPHero.mmt-anim-paused .VPButton.brand::before {
+  animation-play-state: paused !important;
+}
+
+html.mmt-no-transition *,
+html.mmt-no-transition *::before,
+html.mmt-no-transition *::after {
+  transition: none !important;
+}
+
+html.mmt-page-hidden *,
+html.mmt-page-hidden *::before,
+html.mmt-page-hidden *::after {
+  animation-play-state: paused !important;
 }

@@ -1,13 +1,244 @@
 <script setup>
-import { ref, onBeforeUnmount, onMounted } from 'vue'
-import { withBase } from 'vitepress'
+import { ref, watch, nextTick, onBeforeUnmount, onMounted } from 'vue'
+import { useRoute, withBase } from 'vitepress'
 import { initMeteorEffect, stopMeteorEffect } from '../meteors'
 import { isEffectsEnabled } from '../themeState'
 // @ts-ignore
 import customStyles from '../index.css?inline'
 
+const FONTS_LINK_ID = 'mmt-effect-fonts'
+const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Rajdhani:wght@600;700&display=swap'
+const STYLE_TAG_ID = 'custom-theme-styles'
+const DARK_PULSE_CLASS = 'mmt-dark-pulse'
+const ANIM_PAUSED_CLASS = 'mmt-anim-paused'
+const PAGE_HIDDEN_CLASS = 'mmt-page-hidden'
+const NO_TRANSITION_CLASS = 'mmt-no-transition'
+const ANIM_OBSERVE_SELECTOR = '.vp-doc h1, .vp-doc ul, .VPHero'
+
+const route = useRoute()
 const isLoading = ref(false)
 const videoElement = ref(null)
+
+let cachedStyleEl = null
+let videoPlaybackStarted = false
+let animObserver = null
+let imgPredecodeObserver = null
+let predecodeToken = 0
+let lastScrollTime = 0
+let scrollListenerBound = false
+let observedElements = new Set()
+let routeScanRafId = null
+let visibilityListenerBound = false
+
+const ensureEffectFonts = () => {
+  if (document.getElementById(FONTS_LINK_ID)) return
+  const link = document.createElement('link')
+  link.id = FONTS_LINK_ID
+  link.rel = 'stylesheet'
+  link.href = FONTS_HREF
+  // 非阻塞加载，避免外部字体超时阻塞首屏样式应用
+  link.media = 'print'
+  link.onload = () => {
+    link.media = 'all'
+  }
+  document.head.appendChild(link)
+}
+
+const ensureDarkPulseLayer = () => {
+  if (document.querySelector(`.${DARK_PULSE_CLASS}`)) return
+  const el = document.createElement('div')
+  el.className = DARK_PULSE_CLASS
+  el.setAttribute('aria-hidden', 'true')
+  document.body.appendChild(el)
+}
+
+const removeDarkPulseLayer = () => {
+  const el = document.querySelector(`.${DARK_PULSE_CLASS}`)
+  if (el) el.remove()
+}
+
+const clearAnimObserver = () => {
+  predecodeToken++
+  if (routeScanRafId !== null) {
+    cancelAnimationFrame(routeScanRafId)
+    routeScanRafId = null
+  }
+  if (animObserver) {
+    animObserver.disconnect()
+    animObserver = null
+  }
+  if (imgPredecodeObserver) {
+    imgPredecodeObserver.disconnect()
+    imgPredecodeObserver = null
+  }
+  observedElements.forEach((el) => {
+    el.classList.remove(ANIM_PAUSED_CLASS)
+  })
+  observedElements.clear()
+}
+
+const onPassiveScroll = () => {
+  lastScrollTime = performance.now()
+}
+
+const bindScrollTracker = () => {
+  if (scrollListenerBound) return
+  window.addEventListener('scroll', onPassiveScroll, { passive: true })
+  scrollListenerBound = true
+}
+
+const unbindScrollTracker = () => {
+  if (!scrollListenerBound) return
+  window.removeEventListener('scroll', onPassiveScroll)
+  scrollListenerBound = false
+}
+
+const predecodeDocImages = () => {
+  if (typeof IntersectionObserver === 'undefined') return
+  const imgs = document.querySelectorAll('.vp-doc img')
+  if (!imgs.length) return
+
+  bindScrollTracker()
+
+  // 仅在非滚动空闲阶段预解码临近图片，避免与滚动期视口光栅解码竞争线程
+  const token = predecodeToken
+  const decoded = new WeakSet()
+  const queue = []
+  let pumping = false
+
+  const scheduleNext = (fn, delay = 32) => {
+    if (typeof requestIdleCallback === 'function') {
+      requestIdleCallback((deadline) => {
+        if (token !== predecodeToken) {
+          pumping = false
+          return
+        }
+        if (performance.now() - lastScrollTime < 180 || (deadline.timeRemaining() < 6 && !deadline.didTimeout)) {
+          setTimeout(() => scheduleNext(fn, 80), 80)
+          return
+        }
+        fn()
+      }, { timeout: 500 })
+    } else {
+      setTimeout(() => {
+        if (token !== predecodeToken) {
+          pumping = false
+          return
+        }
+        if (performance.now() - lastScrollTime < 180) {
+          scheduleNext(fn, 80)
+          return
+        }
+        fn()
+      }, delay)
+    }
+  }
+
+  const pump = () => {
+    if (pumping || !queue.length || token !== predecodeToken) return
+    pumping = true
+    const runNext = () => {
+      if (token !== predecodeToken) {
+        pumping = false
+        return
+      }
+      const img = queue.shift()
+      if (!img) {
+        pumping = false
+        return
+      }
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {}).finally(() => {
+          scheduleNext(runNext, 32)
+        })
+      } else {
+        scheduleNext(runNext, 0)
+      }
+    }
+    scheduleNext(runNext, 32)
+  }
+
+  imgPredecodeObserver = new IntersectionObserver(
+    (entries) => {
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i]
+        if (!entry.isIntersecting) continue
+        const img = entry.target
+        if (decoded.has(img)) continue
+        decoded.add(img)
+        imgPredecodeObserver?.unobserve(img)
+        queue.push(img)
+      }
+      pump()
+    },
+    { rootMargin: '1200px 0px' }
+  )
+
+  for (let i = 0; i < imgs.length; i++) {
+    imgPredecodeObserver.observe(imgs[i])
+  }
+}
+
+const observeOffscreenAnimations = () => {
+  if (typeof IntersectionObserver === 'undefined') return
+  clearAnimObserver()
+
+  animObserver = new IntersectionObserver(
+    (entries) => {
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i]
+        entry.target.classList.toggle(ANIM_PAUSED_CLASS, !entry.isIntersecting)
+      }
+    },
+    { rootMargin: '200px 0px' }
+  )
+
+  const targets = document.querySelectorAll(ANIM_OBSERVE_SELECTOR)
+  for (let i = 0; i < targets.length; i++) {
+    const el = targets[i]
+    observedElements.add(el)
+    animObserver.observe(el)
+  }
+
+  predecodeDocImages()
+}
+
+const scheduleObserveScan = () => {
+  if (!isEffectsEnabled.value) return
+  if (routeScanRafId !== null) cancelAnimationFrame(routeScanRafId)
+  routeScanRafId = requestAnimationFrame(() => {
+    routeScanRafId = null
+    if (isEffectsEnabled.value) {
+      observeOffscreenAnimations()
+    }
+  })
+}
+
+const handleVisibilityChange = () => {
+  const hidden = document.hidden
+  document.documentElement.classList.toggle(PAGE_HIDDEN_CLASS, hidden)
+  const video = videoElement.value
+  if (!video) return
+  if (hidden) {
+    video.pause()
+  } else if (isEffectsEnabled.value && videoPlaybackStarted) {
+    video.play().catch(() => {})
+  }
+}
+
+const bindVisibilityListener = () => {
+  if (visibilityListenerBound) return
+  document.addEventListener('visibilitychange', handleVisibilityChange)
+  visibilityListenerBound = true
+  handleVisibilityChange()
+}
+
+const unbindVisibilityListener = () => {
+  if (!visibilityListenerBound) return
+  document.removeEventListener('visibilitychange', handleVisibilityChange)
+  visibilityListenerBound = false
+  document.documentElement.classList.remove(PAGE_HIDDEN_CLASS)
+}
 
 const toggleEffects = () => {
   if (isEffectsEnabled.value) {
@@ -25,6 +256,12 @@ const toggleEffects = () => {
 }
 
 const disableEffects = () => {
+  videoPlaybackStarted = false
+  clearAnimObserver()
+  unbindScrollTracker()
+  unbindVisibilityListener()
+  document.documentElement.classList.remove(NO_TRANSITION_CLASS)
+
   // Remove video
   if (videoElement.value) {
     videoElement.value.pause()
@@ -44,36 +281,55 @@ const disableEffects = () => {
       el.remove()
     }
   }
-  
+
   // Stop meteors
   stopMeteorEffect()
 
-  // Remove custom CSS
-  const styleTag = document.getElementById('custom-theme-styles')
+  // Remove dark pulse compositor layer
+  removeDarkPulseLayer()
+
+  // Remove custom CSS (keep element cached for instant re-enable)
+  const styleTag = document.getElementById(STYLE_TAG_ID)
   if (styleTag) {
     styleTag.remove()
   }
 }
 
 const enableEffects = () => {
-  // Inject custom CSS
-  if (!document.getElementById('custom-theme-styles')) {
-    const style = document.createElement('style')
-    style.id = 'custom-theme-styles'
-    style.textContent = customStyles
-    document.head.appendChild(style)
+  // Inject custom CSS (reuse cached style node to avoid re-parsing)
+  if (!document.getElementById(STYLE_TAG_ID)) {
+    // 注入瞬间抑制 50+ 个元素的默认->特效样式过渡抖动，首帧后立即恢复所有交互过渡
+    document.documentElement.classList.add(NO_TRANSITION_CLASS)
+    if (!cachedStyleEl) {
+      const style = document.createElement('style')
+      style.id = STYLE_TAG_ID
+      style.textContent = customStyles
+      cachedStyleEl = style
+    }
+    document.head.appendChild(cachedStyleEl)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.remove(NO_TRANSITION_CLASS)
+      })
+    })
   }
+
+  ensureEffectFonts()
+  ensureDarkPulseLayer()
+  bindVisibilityListener()
 
   // Start meteors immediately
   initMeteorEffect()
-  
+
   // Load video
   loadVideo()
+
+  // Pause off-screen infinite CSS animations automatically
+  scheduleObserveScan()
 }
 
 const loadVideo = () => {
   const videoUrl = withBase('/background.webm')
-
   createVideoElement(videoUrl)
 }
 
@@ -87,6 +343,7 @@ const createVideoElement = (src) => {
   video.loop = true
   video.preload = 'auto'
   video.playsInline = true
+  video.disablePictureInPicture = true
 
   video.style.cssText = `
     position: fixed;
@@ -100,6 +357,7 @@ const createVideoElement = (src) => {
     pointer-events: none;
     will-change: transform;
     transform: translateZ(0);
+    contain: strict;
     transition: opacity 1.5s ease-in-out;
   `
 
@@ -113,9 +371,11 @@ const createVideoElement = (src) => {
   }
 
   const startPlayback = () => {
-    // Seek to beginning and start normal playback
+    videoPlaybackStarted = true
     video.currentTime = 0
-    video.play().catch(() => {})
+    if (!document.hidden) {
+      video.play().catch(() => {})
+    }
   }
 
   video.addEventListener('loadeddata', () => {
@@ -157,6 +417,15 @@ const createVideoElement = (src) => {
     startPlayback()
   }
 }
+
+watch(
+  () => route.path,
+  async () => {
+    if (!isEffectsEnabled.value) return
+    await nextTick()
+    scheduleObserveScan()
+  }
+)
 
 onMounted(() => {
   // Always enable effects

@@ -15,6 +15,12 @@ const buttonTitle = computed(() => {
   return isPlaying.value ? '暂停背景音乐' : '播放背景音乐'
 })
 
+const removeGestureListeners = () => {
+  window.removeEventListener('pointerdown', resumeOnGesture)
+  window.removeEventListener('keydown', resumeOnGesture)
+  window.removeEventListener('touchstart', resumeOnGesture)
+}
+
 const playNow = async () => {
   const el = audioEl.value
   if (!el) return
@@ -22,6 +28,7 @@ const playNow = async () => {
     await el.play()
     isPlaying.value = true
     blockedByPolicy.value = false
+    removeGestureListeners()
   } catch {
     isPlaying.value = false
     blockedByPolicy.value = true
@@ -33,6 +40,7 @@ const pauseNow = () => {
   if (!el) return
   el.pause()
   isPlaying.value = false
+  removeGestureListeners()
 }
 
 const setVolume = (value: number) => {
@@ -59,6 +67,7 @@ const togglePlay = () => {
 }
 
 const resumeOnGesture = () => {
+  removeGestureListeners()
   void playNow()
 }
 
@@ -74,15 +83,13 @@ onMounted(() => {
 
   // Direct src playback uses browser progressive loading.
   void playNow()
-  window.addEventListener('pointerdown', resumeOnGesture, { once: true })
+  window.addEventListener('pointerdown', resumeOnGesture, { once: true, passive: true })
   window.addEventListener('keydown', resumeOnGesture, { once: true })
-  window.addEventListener('touchstart', resumeOnGesture, { once: true })
+  window.addEventListener('touchstart', resumeOnGesture, { once: true, passive: true })
 })
 
 onBeforeUnmount(() => {
-  window.removeEventListener('pointerdown', resumeOnGesture)
-  window.removeEventListener('keydown', resumeOnGesture)
-  window.removeEventListener('touchstart', resumeOnGesture)
+  removeGestureListeners()
 })
 </script>
 

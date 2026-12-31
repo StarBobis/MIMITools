@@ -158,7 +158,7 @@
     border-radius: 7px !important;
     font-size: 13px;
     line-height: 1.5;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
 }
 
 .VPMenu .VPMenuLink a:hover {

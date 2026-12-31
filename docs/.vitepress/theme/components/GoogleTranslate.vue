@@ -68,6 +68,12 @@ onMounted(() => {
     }
   }
 
+  // 默认简体中文且未启用翻译时，不加载 Google 外部脚本与全页 body 监听，消除首屏及运行时开销
+  // 用户切换语言后会写入 googtrans Cookie 并刷新页面，刷新后按需加载翻译引擎
+  if (currentLang.value === 'zh-CN') {
+    return
+  }
+
   // 初始化 Google 翻译（隐藏模式）
   // @ts-ignore
   window.googleTranslateElementInit = () => {
@@ -93,25 +99,41 @@ onMounted(() => {
   }
 
   // ---------------------------------------------------------
-  // 强力去广告/去横幅逻辑
+  // 强力去广告/去横幅逻辑（仅在检测到相关变动时执行 DOM 查询）
   // ---------------------------------------------------------
-  observer = new MutationObserver(() => {
-    // 1. 移除顶部横幅 iframe
+  const cleanGoogleUI = () => {
     const banner = document.querySelector('.goog-te-banner-frame')
     if (banner) {
       banner.remove()
     }
-
-    // 2. 强制重置 body 样式，防止页面下移
     if (document.body.style.top !== '0px' && document.body.style.top !== '') {
       document.body.style.top = '0px'
     }
-    
-    // 3. 移除其他可能的 Google 容器
     const frames = document.querySelectorAll('iframe[id*=":1.container"]')
     frames.forEach(frame => {
-        if (frame instanceof HTMLElement) frame.style.display = 'none'
+      if (frame instanceof HTMLElement && frame.style.display !== 'none') {
+        frame.style.display = 'none'
+      }
     })
+  }
+
+  observer = new MutationObserver((records) => {
+    let shouldCheckNodes = false
+    let shouldCheckStyle = false
+    for (let i = 0; i < records.length; i++) {
+      const r = records[i]
+      if (r.type === 'childList' && r.addedNodes.length > 0) {
+        shouldCheckNodes = true
+      } else if (r.type === 'attributes') {
+        shouldCheckStyle = true
+      }
+    }
+    if (shouldCheckStyle && document.body.style.top !== '0px' && document.body.style.top !== '') {
+      document.body.style.top = '0px'
+    }
+    if (shouldCheckNodes) {
+      cleanGoogleUI()
+    }
   })
 
   observer.observe(document.body, { 
@@ -183,7 +205,7 @@ onBeforeUnmount(() => {
   border: 1px solid transparent;
   background-color: transparent;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
   font-family: inherit;
   font-size: 12.5px;
   color: var(--vp-c-text-1);
@@ -280,7 +302,7 @@ onBeforeUnmount(() => {
   font-family: inherit;
   font-size: 13px;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
   text-align: left;
 }
 
